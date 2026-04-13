@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f8faf6">
+  <title>잠깐, 나 지금 괜찮은 걸까? | 번아웃 자가진단</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:16px;}
+    body{font-family:'Noto Sans KR',sans-serif;background:#f8faf6;color:#1a2416;min-height:100vh;-webkit-tap-highlight-color:transparent;}
+
+    /* HERO */
+    .hero{text-align:center;padding:56px 24px 48px;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:500px;height:360px;border-radius:50%;background:radial-gradient(ellipse,rgba(134,197,100,0.18) 0%,transparent 70%);pointer-events:none;}
+    .hero-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#4a9a2a;background:rgba(74,154,42,.1);border:1px solid rgba(74,154,42,.22);border-radius:20px;padding:5px 14px;margin-bottom:28px;}
+    .hero-label .dot{width:6px;height:6px;border-radius:50%;background:#4a9a2a;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+    .hero-icon{font-size:52px;display:block;margin-bottom:22px;animation:float 3.5s ease-in-out infinite;}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+    .hero h1{font-size:clamp(24px,6vw,40px);font-weight:700;color:#1a2416;line-height:1.3;margin-bottom:10px;}
+    .hero h1 em{font-style:normal;color:#3a8a1e;position:relative;}
+    .hero h1 em::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:3px;background:linear-gradient(90deg,#7bc84a,#b8e04a);border-radius:2px;}
+    .hero-divider{width:40px;height:2px;background:linear-gradient(90deg,#7bc84a,#b8e04a);border-radius:2px;margin:20px auto;}
+    .hero-sub{font-size:15px;color:#5a7050;line-height:2;max-width:320px;margin:16px auto 10px;}
+    .hero-sub strong{color:#3a8a1e;font-weight:500;}
+    .hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+    .hero-tag{font-size:12px;color:#4a7a30;background:rgba(74,122,48,.09);border:1px solid rgba(74,122,48,.18);border-radius:20px;padding:5px 13px;}
+    .start-btn{display:inline-flex;align-items:center;gap:10px;background:#3a8a1e;color:#fff;border:none;border-radius:50px;padding:16px 42px;font-size:15px;font-family:'Noto Sans KR',sans-serif;font-weight:700;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 18px rgba(58,138,30,.28);}
+    .start-btn:hover{background:#2d7016;transform:translateY(-2px);box-shadow:0 8px 24px rgba(58,138,30,.35);}
+    .start-btn:active{transform:scale(.97);}
+    .start-btn .arr{transition:transform .2s;}
+    .start-btn:hover .arr{transform:translateX(4px);}
+
+    /* QUIZ */
+    .quiz-wrap{padding:32px 20px;max-width:520px;margin:0 auto;}
+    .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .q-counter{font-size:12px;color:#8aaa70;letter-spacing:.06em;}
+    .q-counter span{color:#3a8a1e;font-weight:700;}
+    .back-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:1.5px solid #dde8d4;border-radius:20px;padding:5px 12px;font-size:12px;color:#8aaa70;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .18s;}
+    .back-btn:hover{border-color:#3a8a1e;color:#3a8a1e;background:#f0f8ea;}
+    .back-btn:disabled{opacity:0;pointer-events:none;}
+    .progress-track{height:4px;background:#e0ead8;border-radius:2px;overflow:hidden;margin-bottom:32px;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#7bc84a,#b8e04a);border-radius:2px;transition:width .4s ease;}
+    .q-text{font-size:clamp(17px,4vw,22px);font-weight:700;color:#1a2416;line-height:1.5;margin-bottom:28px;min-height:66px;}
+    .options-list{display:flex;flex-direction:column;gap:10px;}
+    .opt-btn{background:#fff;border:1.5px solid #dde8d4;border-radius:14px;padding:15px 18px;text-align:left;color:#2a3a20;font-size:14px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:border-color .18s,background .18s,transform .15s,box-shadow .18s;display:flex;align-items:center;gap:14px;line-height:1.5;width:100%;}
+    .opt-btn:hover{border-color:#3a8a1e;background:#f0f8ea;transform:translateX(4px);box-shadow:0 2px 12px rgba(58,138,30,.1);}
+    .opt-btn:active{transform:scale(.98);}
+    .opt-letter{min-width:30px;height:30px;border-radius:50%;background:#f0f4ec;border:1.5px solid #ccdcc0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8aaa70;font-weight:700;transition:all .18s;flex-shrink:0;}
+    .opt-btn:hover .opt-letter{background:#3a8a1e;color:#fff;border-color:#3a8a1e;}
+
+    /* RESULT */
+    .result-wrap{padding:32px 20px 60px;max-width:520px;margin:0 auto;}
+    .result-badge{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-radius:20px;padding:5px 14px;margin-bottom:16px;font-weight:700;}
+    .result-level-title{font-size:clamp(22px,5vw,32px);font-weight:700;line-height:1.25;margin-bottom:8px;}
+    .result-subtitle{font-size:14px;color:#5a7050;margin-bottom:24px;line-height:1.8;}
+    .score-bar-section{background:#fff;border:1.5px solid #dde8d4;border-radius:16px;padding:20px;margin-bottom:16px;}
+    .score-bar-label{display:flex;justify-content:space-between;font-size:13px;color:#8aaa70;margin-bottom:10px;}
+    .score-bar-label strong{color:#1a2416;}
+    .score-bar-track{height:10px;background:#eef4e8;border-radius:5px;overflow:hidden;margin-bottom:8px;}
+    .score-bar-fill{height:100%;border-radius:5px;transition:width 1s ease;}
+    .score-note{font-size:12px;color:#aabca0;}
+    .dimension-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+    .dim-card{background:#fff;border:1.5px solid #dde8d4;border-radius:12px;padding:14px 16px;}
+    .dim-name{font-size:12px;color:#8aaa70;margin-bottom:6px;}
+    .dim-score{font-size:20px;font-weight:700;margin-bottom:4px;}
+    .dim-bar-track{height:3px;background:#eef4e8;border-radius:2px;overflow:hidden;}
+    .dim-bar-fill{height:100%;border-radius:2px;}
+    .tabs-section{margin-bottom:20px;}
+    .tabs-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#aabca0;margin-bottom:12px;}
+    .tabs-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .tab-btn{background:#fff;border:1.5px solid #dde8d4;border-radius:30px;padding:8px 16px;font-size:13px;color:#8aaa70;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .18s;white-space:nowrap;}
+    .tab-btn.active{background:var(--tc,#3a8a1e);border-color:var(--tc,#3a8a1e);color:#fff;}
+    .tab-btn:hover:not(.active){border-color:#3a8a1e;color:#3a8a1e;}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+    .sol-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid #eef4e8;}
+    .sol-rel-icon{font-size:24px;}
+    .sol-rel-name{font-size:15px;font-weight:700;color:#1a2416;}
+    .sol-rel-desc{font-size:12px;color:#8aaa70;margin-top:2px;}
+    .solution-card{background:#fff;border:1.5px solid #dde8d4;border-radius:14px;padding:18px 20px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;}
+    .sol-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+    .sol-text h4{font-size:14px;font-weight:700;color:#1a2416;margin-bottom:4px;}
+    .sol-text p{font-size:13px;color:#5a7050;line-height:1.65;}
+    .action-btns{margin-top:28px;display:flex;flex-direction:column;gap:10px;}
+    .share-btn{background:#3a8a1e;border:none;border-radius:50px;padding:15px;color:#fff;font-size:14px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;font-weight:700;transition:background .2s;box-shadow:0 4px 14px rgba(58,138,30,.22);}
+    .share-btn:hover{background:#2d7016;}
+    .restart-btn{background:#fff;border:1.5px solid #dde8d4;border-radius:50px;padding:14px;color:#8aaa70;font-size:14px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .18s;}
+    .restart-btn:hover{border-color:#3a8a1e;color:#3a8a1e;}
+    .hidden{display:none!important;}
+    .fade-in{animation:fi .32s ease forwards;}
+    @keyframes fi{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#1a2416;color:#c8e8b0;font-size:13px;padding:10px 24px;border-radius:30px;pointer-events:none;opacity:0;transition:opacity .3s;font-family:'Noto Sans KR',sans-serif;z-index:999;white-space:nowrap;}
+    .toast.show{opacity:1;}
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- HERO -->
+  <div id="screen-hero" class="hero">
+    <div class="hero-label"><span class="dot"></span> Self Check-in · 2026</div>
+    <span class="hero-icon">🌿</span>
+    <h1>잠깐, 나 지금<br><em>괜찮은 걸까?</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">
+      바쁘게 살다 보면<br>
+      정작 자신을 돌보는 걸 잊게 되죠<br>
+      <strong>20가지 질문</strong>으로 나의 상태를 확인하고<br>
+      맞춤 솔루션을 확인해보세요!
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">⏱ 약 3분 소요</span>
+      <span class="hero-tag">📋 20가지 질문</span>
+      <span class="hero-tag">🌱 맞춤 회복 솔루션</span>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">지금 확인하기 <span class="arr">→</span></button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="quiz-wrap hidden">
+    <div class="quiz-nav">
+      <button class="back-btn" id="back-btn" onclick="goBack()" disabled>← 이전 문항</button>
+      <div class="q-counter">Q<span id="q-num">1</span> / 20</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="q-text fade-in" id="q-text"></div>
+    <div class="options-list" id="opts"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="result-wrap hidden"></div>
+</div>
+
+<div class="toast" id="toast">링크가 복사되었습니다 🌿</div>
+
+<script>
+const questions=[
+  {cat:"에너지",text:"아침에 일어났을 때 오늘 하루가 어떻게 느껴지나요?",opts:[
+    {label:"상쾌하게 시작할 수 있을 것 같다",s:{energy:0}},
+    {label:"그럭저럭, 큰 기대는 없다",s:{energy:1}},
+    {label:"이미 피곤함이 느껴진다",s:{energy:2}},
+    {label:"일어나는 것 자체가 너무 힘들다",s:{energy:3}},
+  ]},
+  {cat:"에너지",text:"주말이나 쉬는 날에도 충분히 쉬었다는 느낌이 드나요?",opts:[
+    {label:"그렇다. 쉬고 나면 피로가 풀리고 다시 일상으로 돌아갈 힘이 난다",s:{energy:0}},
+    {label:"어느 정도는 쉰 느낌이 들지만, 완전히 회복되지는 않는다",s:{energy:1}},
+    {label:"쉬어도 피로가 크게 줄지 않고, 다음 날까지 지친 느낌이 이어진다",s:{energy:2}},
+    {label:"쉬는 시간이 있어도 기운이 전혀 나지 않고, 아무것도 할 의욕이 없다",s:{energy:3}},
+  ]},
+  {cat:"에너지",text:"요즘 소소한 즐거움이나 취미 활동이 어떻게 느껴지나요?",opts:[
+    {label:"여전히 즐겁고 활력을 준다",s:{energy:0}},
+    {label:"가끔은 즐겁지만 예전만큼은 아니다",s:{energy:1}},
+    {label:"귀찮아서 자꾸 미루게 된다",s:{energy:2}},
+    {label:"아무것도 즐겁지 않고 무기력하다",s:{energy:3}},
+  ]},
+  {cat:"에너지",text:"하루 일과를 마쳤을 때 남은 에너지는 어느 정도인가요?",opts:[
+    {label:"아직 여유가 있고 남은 시간을 충분히 즐길 수 있다",s:{energy:0}},
+    {label:"조금 지치지만 간단한 활동은 할 수 있다",s:{energy:1}},
+    {label:"꽤 지쳐서 꼭 필요한 일 외에는 추가로 무언가 하기가 힘들다",s:{energy:2}},
+    {label:"집에 오면 남은 집안일들이 버겁게 느껴질 만큼 완전히 방전된다",s:{energy:3}},
+  ]},
+  {cat:"에너지",text:"새로운 일이나 도전이 생겼을 때 어떤 기분이 드나요?",opts:[
+    {label:"설레고 해보고 싶다",s:{energy:0}},
+    {label:"할 수 있겠지만 내키지 않는다",s:{energy:1}},
+    {label:"시작하기 전부터 부담이 느껴지고 선뜻 손이 가지 않는다",s:{energy:2}},
+    {label:"아예 거부하고 싶거나 회피하게 된다",s:{energy:3}},
+  ]},
+  {cat:"감정",text:"일이나 공부에 대해 요즘 어떤 감정이 드나요?",opts:[
+    {label:"의미 있고 보람을 느낀다",s:{emotion:0}},
+    {label:"그냥 해야 하니까 한다",s:{emotion:1}},
+    {label:"점점 의미를 찾기 어렵다",s:{emotion:2}},
+    {label:"완전히 무의미하게 느껴진다",s:{emotion:3}},
+  ]},
+  {cat:"감정",text:"사람들과 만나거나 연락할 때 어떤가요?",opts:[
+    {label:"사람들과 함께 있으면 에너지가 충전된다",s:{emotion:0}},
+    {label:"괜찮지만 혼자 있고 싶을 때도 많다",s:{emotion:1}},
+    {label:"사람들을 만나는 게 부담스럽다",s:{emotion:2}},
+    {label:"모든 연락과 만남이 너무 힘들다",s:{emotion:3}},
+  ]},
+  {cat:"감정",text:"작은 실수나 비판을 받을 때 나의 반응은?",opts:[
+    {label:"받아들이고 개선하려고 한다",s:{emotion:0}},
+    {label:"조금 상처받지만 금방 회복한다",s:{emotion:1}},
+    {label:"오래 마음에 남고 자책하게 된다",s:{emotion:2}},
+    {label:"감당하기 너무 힘들고 무너지는 느낌이다",s:{emotion:3}},
+  ]},
+  {cat:"감정",text:"요즘 감정 기복이 어느 정도인가요?",opts:[
+    {label:"안정적이고 차분하다",s:{emotion:0}},
+    {label:"가끔 감정이 오르내리지만 감당할 수 있다",s:{emotion:1}},
+    {label:"별것 아닌 일에도 눈물이 나거나 화가 난다",s:{emotion:2}},
+    {label:"감정 조절이 되지 않고 자주 무너진다",s:{emotion:3}},
+  ]},
+  {cat:"감정",text:"'나는 잘하고 있는 걸까?'라는 생각이 얼마나 드나요?",opts:[
+    {label:"거의 들지 않는다, 나름 잘 해내고 있다고 느낀다",s:{emotion:0}},
+    {label:"가끔 드는 편이지만 불안하진 않다",s:{emotion:1}},
+    {label:"자주 든다, 스스로가 부족하게 느껴진다",s:{emotion:2}},
+    {label:"항상 든다, 아무것도 제대로 못하는 것 같다",s:{emotion:3}},
+  ]},
+  {cat:"신체",text:"요즘 몸 상태는 어떤가요?",opts:[
+    {label:"건강하고 컨디션이 좋다",s:{body:0}},
+    {label:"가끔 피로하거나 두통이 있다",s:{body:1}},
+    {label:"자주 몸이 무겁고 두통·소화불량이 잦다",s:{body:2}},
+    {label:"만성 피로, 불면증, 신체 증상이 심하다",s:{body:3}},
+  ]},
+  {cat:"신체",text:"수면의 질은 어떤가요?",opts:[
+    {label:"잘 자고 상쾌하게 일어난다",s:{body:0}},
+    {label:"가끔 뒤척이지만 대체로 괜찮다",s:{body:1}},
+    {label:"잠드는 게 어렵거나 중간에 자주 깬다",s:{body:2}},
+    {label:"거의 제대로 자지 못한다",s:{body:3}},
+  ]},
+  {cat:"신체",text:"식욕과 식사 패턴은 어떤가요?",opts:[
+    {label:"규칙적으로 잘 먹는다",s:{body:0}},
+    {label:"가끔 불규칙하지만 큰 문제는 없다",s:{body:1}},
+    {label:"식욕이 크게 줄거나 반대로 폭식하게 된다",s:{body:2}},
+    {label:"밥 먹는 것 자체가 귀찮고 불규칙하다",s:{body:3}},
+  ]},
+  {cat:"신체",text:"평소보다 잔병치레가 늘었나요?",opts:[
+    {label:"아니다, 건강 상태가 평소와 비슷하다",s:{body:0}},
+    {label:"가끔 가벼운 감기나 두통이 생겼다",s:{body:1}},
+    {label:"면역이 떨어진 것 같고 자주 아프다",s:{body:2}},
+    {label:"몸이 보내는 신호가 많아졌고 무시하며 지낸다",s:{body:3}},
+  ]},
+  {cat:"신체",text:"몸을 움직이거나 운동하는 것이 요즘 어떻게 느껴지나요?",opts:[
+    {label:"즐겁고 꾸준히 하고 있다",s:{body:0}},
+    {label:"가끔 하지만 예전보단 줄었다",s:{body:1}},
+    {label:"귀찮아서 거의 하지 않게 됐다",s:{body:2}},
+    {label:"몸을 움직일 기운 자체가 없다",s:{body:3}},
+  ]},
+  {cat:"인지",text:"집중력과 기억력은 어떤가요?",opts:[
+    {label:"평소와 다름없이 잘 집중된다",s:{cognition:0}},
+    {label:"가끔 멍하지만 대체로 괜찮다",s:{cognition:1}},
+    {label:"집중이 잘 안 되고 자꾸 잊어버린다",s:{cognition:2}},
+    {label:"아무것도 머릿속에 들어오지 않는다",s:{cognition:3}},
+  ]},
+  {cat:"인지",text:"미래나 계획에 대해 어떻게 느끼나요?",opts:[
+    {label:"기대되고 계획을 세우는 게 즐겁다",s:{cognition:0}},
+    {label:"그냥 흘러가는 대로 지켜보고 있다",s:{cognition:1}},
+    {label:"미래가 막막하고 아무것도 하고 싶지 않다",s:{cognition:2}},
+    {label:"모든 게 의미없이 느껴지고 무력감이 든다",s:{cognition:3}},
+  ]},
+  {cat:"인지",text:"'나만 이렇게 힘든가?'라는 생각이 드나요?",opts:[
+    {label:"아니다, 나는 잘 해내고 있다",s:{cognition:0}},
+    {label:"가끔 그런 생각이 들기도 한다",s:{cognition:1}},
+    {label:"자주 그런 생각이 든다",s:{cognition:2}},
+    {label:"항상 혼자인 것 같고 너무 지쳐있다",s:{cognition:3}},
+  ]},
+  {cat:"인지",text:"간단한 결정을 내리는 것조차 어렵게 느껴지나요?",opts:[
+    {label:"아니다, 결정을 내리는 데 어려움이 없다",s:{cognition:0}},
+    {label:"가끔 사소한 것도 고민이 길어진다",s:{cognition:1}},
+    {label:"작은 결정도 에너지가 많이 소모된다",s:{cognition:2}},
+    {label:"아무것도 결정하고 싶지 않고 모든 게 버겁다",s:{cognition:3}},
+  ]},
+  {cat:"인지",text:"일이나 삶에서 '이게 왜 중요한가?'라는 의문이 드나요?",opts:[
+    {label:"아니다, 하는 일에 의미와 이유가 명확하다",s:{cognition:0}},
+    {label:"가끔 드는 편이지만 금방 다시 동기부여가 된다",s:{cognition:1}},
+    {label:"자주 든다, 점점 의미를 찾기 어렵다",s:{cognition:2}},
+    {label:"항상 든다, 모든 것이 공허하게 느껴진다",s:{cognition:3}},
+  ]},
+];
+
+const religionData={
+  christian:{name:"기독교",icon:"✝️",color:"#5a80c0",tagline:"은혜와 공동체 안에서 회복하기",levels:{
+    safe:[
+      {icon:"📖",title:"감사일기 쓰기",desc:"매일 밤 하나님이 주신 3가지 감사한 것을 적어보세요. 작은 것에서 시작하면 충분합니다. 이 습관이 마음의 여백을 만들어 줍니다."},
+      {icon:"🙏",title:"아침 묵상 5분",desc:"하루를 시작하기 전 짧은 기도나 성경 한 구절로 마음을 고요히 하세요. '오늘 하루도 은혜 안에 있다'는 인식이 번아웃 예방이 됩니다."},
+      {icon:"🤝",title:"소그룹 공동체 참여",desc:"교회 소그룹이나 셀모임에 꾸준히 나가보세요. 혼자 짊어지지 않아도 된다는 안도감이 지속적인 회복의 토대가 됩니다."},
+    ],
+    warning:[
+      {icon:"🙏",title:"중보기도 요청하기",desc:"신뢰하는 지체나 교역자에게 기도 부탁을 드려보세요. 나를 위해 기도하는 사람이 있다는 사실 자체가 큰 힘이 됩니다."},
+      {icon:"📖",title:"시편 읽기",desc:"시편은 번아웃, 탈진, 외로움을 솔직하게 하나님께 토로한 기록입니다. 22편, 46편, 121편부터 시작해보세요."},
+      {icon:"🤝",title:"교회 봉사 하나 내려놓기",desc:"지금 맡고 있는 봉사 중 한 가지를 잠시 내려놓으세요. 쉼도 하나님의 선물입니다."},
+    ],
+    danger:[
+      {icon:"✝️",title:"주일 예배 참석하기",desc:"쉼과 회복에 대한 기도하기. 예배 자리에서 하나님 앞에 나의 지침을 솔직히 내려놓고, 말씀과 찬양 안에서 회복의 시간을 가져보세요."},
+      {icon:"👨‍👩‍👧",title:"목회자 상담 요청하기",desc:"교회 내 상담자나 목사님과 면담을 요청해보세요. 영적·정서적 회복을 함께 도울 든든한 지지가 됩니다."},
+      {icon:"🧘",title:"개인 묵상시간 가지기",desc:"하나님과 독대하는 시간 가지기. 일상에서 벗어나 조용히 말씀과 기도로 하나님과 단둘이 보내는 시간을 마련해보세요."},
+    ],
+    critical:[
+      {icon:"🆘",title:"전문 상담 + 신앙 지지 병행",desc:"심리상담과 함께 신앙 공동체의 지지를 동시에 받으세요. 하나님은 전문적 도움을 통해서도 치유하십니다."},
+      {icon:"✝️",title:"새벽기도, 수요예배와 같은 자리에 함께하기",desc:"정기적인 예배와 기도 모임에 참여하며 신앙 공동체 안에서 지속적인 영적 회복의 리듬을 만들어 가세요."},
+      {icon:"🤝",title:"공동체적 차원의 회복에 힘쓰기",desc:"혼자 버티려 하지 말고, 교회 공동체에 나의 상황을 나누며 함께 회복해 나가세요. 지체들과의 연결이 깊은 번아웃에서 나를 건져낼 수 있습니다."},
+    ]
+  }},
+  buddhism:{name:"불교",icon:"☸️",color:"#b07828",tagline:"지금 이 순간으로 돌아오기",levels:{
+    safe:[
+      {icon:"🧘",title:"호흡 명상 10분",desc:"하루 한 번, 숨이 들어오고 나가는 것에만 집중하는 시간을 가져보세요. 과거도 미래도 아닌 지금에 머무르는 연습입니다."},
+      {icon:"🍵",title:"차 명상 (다선일미)",desc:"차를 천천히 우리고 마시는 과정 자체를 수행으로 삼아보세요. 급함에서 벗어나 '지금 여기'를 경험하는 일상 속 명상입니다."},
+      {icon:"📿",title:"자비관 수련",desc:"'내가 행복하기를, 내가 평화롭기를'이라고 조용히 되뇌어 보세요. 자기 자신을 향한 자비가 번아웃 예방의 기초입니다."},
+    ],
+    warning:[
+      {icon:"🧘",title:"위빠사나 명상 시작하기",desc:"몸과 마음에서 일어나는 감각을 있는 그대로 관찰하는 연습입니다. 판단 없이 바라보는 것만으로도 피로감이 줄어듭니다."},
+      {icon:"🚶",title:"경행 (걷기 명상)",desc:"빠르게 걷지 말고, 발바닥이 땅에 닿는 감각에 집중하며 천천히 걸어보세요. 이동 시간이 수행 시간이 됩니다."},
+      {icon:"☸️",title:"무상(無常) 받아들이기",desc:"지금의 힘듦도 영원하지 않습니다. 모든 것은 변한다는 불교의 핵심 통찰이 '이 또한 지나가리라'는 여유를 줍니다."},
+    ],
+    danger:[
+      {icon:"🏯",title:"템플스테이 참여",desc:"1박 2일 템플스테이는 완전한 일상 분리를 제공합니다. 예불, 참선, 자연 속 산책이 몸과 마음을 리셋시켜 줍니다."},
+      {icon:"🧘",title:"자기 연민 수련",desc:"'나는 지금 고통받고 있다. 이것은 인간으로서 자연스러운 일이다'라고 말해주세요. 자책 대신 자비를."},
+      {icon:"📿",title:"108배 명상",desc:"108배는 몸과 마음을 동시에 사용하는 강력한 회복 수련입니다. 생각이 많을수록 몸을 움직이는 명상이 효과적입니다."},
+    ],
+    critical:[
+      {icon:"🆘",title:"전문 상담과 명상 병행",desc:"심리상담을 받으면서 명상을 보조 수단으로 활용하세요. 마음챙김(MBSR) 프로그램은 임상적으로도 번아웃 회복에 효과적입니다."},
+      {icon:"☸️",title:"고통을 저항 없이 바라보기",desc:"고통을 없애려 하지 말고, 그저 바라보는 연습을 해보세요. 불교는 고통과의 관계를 바꾸는 것을 가르칩니다."},
+      {icon:"🤝",title:"명상 공동체 참여",desc:"혼자 수련하기 어려울 때는 명상 그룹에 함께하세요. 상가(僧伽)의 지지는 수행의 든든한 토대입니다."},
+    ]
+  }},
+  eastern:{name:"동양철학",icon:"📜",color:"#3a8a6a",tagline:"관계와 수신(修身)으로 회복하기",levels:{
+    safe:[
+      {icon:"📔",title:"하루 성찰 일기 (일일삼성)",desc:"'오늘 나는 어떻게 살았는가?'를 매일 저녁 짧게 돌아보세요. 자기 성찰이 마음을 정돈하는 동양철학의 오랜 전통입니다."},
+      {icon:"🌿",title:"몸과 공간 단정히 하기 (수신)",desc:"책상 정리, 바른 자세, 규칙적인 식사가 내면의 안정을 만들어 줍니다. 외적 단정함이 내적 회복의 시작입니다."},
+      {icon:"📚",title:"고전 한 구절 필사하기",desc:"논어나 명심보감의 한 구절을 매일 필사해보세요. 배우고 익히는 기쁨이 마음에 닻이 됩니다."},
+    ],
+    warning:[
+      {icon:"🤝",title:"선배나 멘토에게 터놓기",desc:"동양철학은 연장자와의 대화를 중시합니다. 존경하는 선배나 멘토에게 현재 상황을 솔직히 나누어 보세요."},
+      {icon:"🌿",title:"예(禮)로 일상 리듬 만들기",desc:"기상·식사·취침 시간을 고정하는 것도 중요한 실천입니다. 규칙적인 리듬이 흐트러진 몸과 마음을 잡아줍니다."},
+      {icon:"📔",title:"인(仁) 실천하기",desc:"가까운 사람에게 먼저 안부를 묻는 작은 실천을 해보세요. 타인을 향한 관심이 오히려 자신의 마음을 풍요롭게 합니다."},
+    ],
+    danger:[
+      {icon:"👨‍👩‍👧",title:"가족·공동체와의 연결 복원",desc:"동양철학은 관계 속에서 나를 회복합니다. 가족과 식사를 함께하거나, 지인과 대화 시간을 의도적으로 만들어 보세요."},
+      {icon:"📜",title:"'그침(止)'의 미덕 실천",desc:"가장 좋은 상태에서 멈출 줄 아는 것이 지혜입니다. 지금은 멈추는 것이 가장 용기 있는 행동입니다."},
+      {icon:"🌿",title:"자연 속 수신",desc:"동양의 선인들은 산수(山水)를 벗삼아 마음을 닦았습니다. 가까운 공원이나 산에서 혼자 걷는 시간을 가져보세요."},
+    ],
+    critical:[
+      {icon:"🆘",title:"전문가 도움과 관계 회복 병행",desc:"심리상담을 받으면서 가장 가까운 사람 한 명과의 관계 회복에 집중하세요. 치유는 관계 안에서 일어납니다."},
+      {icon:"📜",title:"자신을 용서하는 성찰",desc:"지나친 자책보다 자기 이해와 용서를 먼저 연습하세요. 군자는 자신을 허물하기 전에 먼저 이해합니다."},
+      {icon:"📔",title:"감사 편지 쓰기",desc:"나를 도왔던 사람들에게 마음을 담은 편지를 써보세요. 받지 않아도 됩니다. 쓰는 행위 자체가 감사를 회복시킵니다."},
+    ]
+  }},
+  secular:{name:"무교",icon:"🌿",color:"#5a7ab8",tagline:"과학과 심리학 기반의 회복 루틴",levels:{
+    safe:[
+      {icon:"📋",title:"에너지 일기 2주 기록",desc:"어떤 활동이 에너지를 채우고 어떤 것이 소진시키는지 2주간 기록해보세요. 자신의 패턴을 아는 것이 예방의 첫걸음입니다."},
+      {icon:"🏃",title:"주 3회 유산소 운동",desc:"30분 걷기, 달리기, 수영 등 어떤 것이든 괜찮습니다. 운동은 코르티솔을 낮추고 도파민을 높이는 가장 확실한 번아웃 예방책입니다."},
+      {icon:"📵",title:"디지털 경계 만들기",desc:"퇴근 후 업무 알림을 끄고, 자기 전 1시간은 스마트폰을 내려두세요. 디지털 분리가 뇌의 회복 시간을 확보해줍니다."},
+    ],
+    warning:[
+      {icon:"🛌",title:"수면 루틴 최우선 확보",desc:"기상·취침 시간을 고정하고 잠드는 1시간 전 화면을 끄세요. 수면이 개선되면 에너지·감정·인지가 함께 회복됩니다."},
+      {icon:"🗣️",title:"지인에게 솔직하게 털어놓기",desc:"'요즘 좀 지쳐있다'고 가까운 지인에게 솔직하게 말해보세요. 사회적 지지는 번아웃 회복의 가장 강력한 보호 요인입니다."},
+      {icon:"⏸️",title:"의도적인 '아무것도 안 하기'",desc:"하루 15분, 목적 없이 그냥 있는 시간을 만드세요. 항상 무언가를 해야 한다는 압박 자체가 번아웃의 원인입니다."},
+    ],
+    danger:[
+      {icon:"🩺",title:"심리상담 시작하기",desc:"CBT(인지행동치료) 기반 상담은 번아웃 회복에 효과적입니다. 온라인 상담 플랫폼을 통해 쉽게 접근할 수 있습니다."},
+      {icon:"📉",title:"업무 부하 즉각 줄이기",desc:"지금 당장 한 가지를 위임하거나 미루세요. 회복을 위한 여백은 스스로 만들어야 합니다."},
+      {icon:"🌿",title:"자연 노출 늘리기",desc:"공원 산책, 식물 가꾸기 등 자연과의 접촉이 스트레스 호르몬을 낮춥니다. 하루 20분의 야외 시간이 뇌를 쉬게 합니다."},
+    ],
+    critical:[
+      {icon:"🆘",title:"전문가에게 도움 요청하기",desc:"정신건강의학과 상담 받기. 번아웃이 심각한 수준이면 의사의 진단이 필요합니다. 이는 의지 문제가 아니라 의료적 접근이 필요한 상태입니다."},
+      {icon:"🏖️",title:"완전한 일상 분리 시간",desc:"며칠이라도 업무에서 완전히 분리되는 시간이 필요합니다. 이건 사치가 아니라 치료입니다."},
+      {icon:"❤️",title:"자기 자신에게 친절하게",desc:"'쉬어도 된다'고 스스로에게 말해주세요. 자기 비판은 번아웃을 더 깊게 만들 뿐입니다."},
+    ]
+  }},
+};
+
+const TAB_ORDER=["christian","buddhism","eastern","secular"];
+const DIMS=["energy","emotion","body","cognition"];
+const DIM_NAMES={energy:"에너지",emotion:"감정",body:"신체",cognition:"인지"};
+const DIM_COLORS={energy:"#c94c30",emotion:"#b07030",body:"#3a8a1e",cognition:"#4a6fa5"};
+const MAX_TOTAL=60;
+let scores={energy:0,emotion:0,body:0,cognition:0},qi=0,history=[];
+
+function startQuiz(){scores={energy:0,emotion:0,body:0,cognition:0};qi=0;history=[];document.getElementById('screen-hero').classList.add('hidden');document.getElementById('screen-quiz').classList.remove('hidden');renderQ();}
+function renderQ(){
+  const q=questions[qi];
+  document.getElementById('q-num').textContent=qi+1;
+  document.getElementById('prog-fill').style.width=(qi/questions.length*100)+'%';
+  document.getElementById('back-btn').disabled=qi===0;
+  const qEl=document.getElementById('q-text');qEl.classList.remove('fade-in');void qEl.offsetWidth;qEl.textContent=q.text;qEl.classList.add('fade-in');
+  const optsEl=document.getElementById('opts');optsEl.innerHTML='';optsEl.classList.remove('fade-in');void optsEl.offsetWidth;optsEl.classList.add('fade-in');
+  ['A','B','C','D'].forEach((l,i)=>{const btn=document.createElement('button');btn.className='opt-btn';btn.innerHTML=`<span class="opt-letter">${l}</span><span>${q.opts[i].label}</span>`;btn.onclick=()=>answer(q.opts[i].s);optsEl.appendChild(btn);});
+}
+function answer(score){history.push({scores:{...scores},qi});Object.keys(score).forEach(k=>{scores[k]+=score[k];});qi++;if(qi>=questions.length)showResult();else renderQ();}
+function goBack(){if(!history.length)return;const prev=history.pop();scores={...prev.scores};qi=prev.qi;renderQ();}
+function getLevelKey(pct){if(pct<=20)return"safe";if(pct<=45)return"warning";if(pct<=70)return"danger";return"critical";}
+function showResult(){
+  document.getElementById('screen-quiz').classList.add('hidden');
+  const wrap=document.getElementById('screen-result');wrap.classList.remove('hidden');
+  const total=DIMS.reduce((a,d)=>a+scores[d],0);const pct=Math.round(total/MAX_TOTAL*100);const lk=getLevelKey(pct);
+  const LI={
+    safe:   {label:"안전 단계",title:"지금 꽤 괜찮은 상태예요 🌱",desc:"큰 위험 신호는 없어요. 지금의 건강한 패턴을 유지하면서 예방적 돌봄을 꾸준히 해주세요.",bc:{bg:"#eef8e8",color:"#2d7016",border:"#c0dca8"},bar:"linear-gradient(90deg,#7bc84a,#b8e04a)"},
+    warning:{label:"주의 단계",title:"작은 피로가 쌓이고 있어요 🌤",desc:"초기 신호들이 보여요. 지금 알아차렸다면 충분히 회복할 수 있어요. 작은 것부터 시작해보세요.",bc:{bg:"#fdf5e8",color:"#a06020",border:"#e8d0a0"},bar:"linear-gradient(90deg,#e8a030,#f0c060)"},
+    danger: {label:"위험 단계",title:"많이 지쳐있는 상태예요 🌥",desc:"상당한 피로가 쌓였어요. 지금 적극적인 회복 전략이 필요합니다. 혼자 버티지 않아도 괜찮아요.",bc:{bg:"#fdf0ee",color:"#c04030",border:"#e8b8b0"},bar:"linear-gradient(90deg,#c94c30,#e07050)"},
+    critical:{label:"심각 단계",title:"지금 정말 많이 힘드시겠어요 🌧",desc:"깊은 번아웃 상태예요. 혼자 해결하려 하지 않아도 됩니다. 회복은 반드시 가능합니다.",bc:{bg:"#faeaea",color:"#a02828",border:"#e0a0a0"},bar:"linear-gradient(90deg,#c03030,#e05050)"},
+  }[lk];
+  const dimMax=15;
+  const dimRows=DIMS.map(d=>{const dp=Math.round(scores[d]/dimMax*100);return`<div class="dim-card"><div class="dim-name">${DIM_NAMES[d]}</div><div class="dim-score" style="color:${DIM_COLORS[d]}">${dp}<span style="font-size:12px;color:#aabca0;font-weight:400">%</span></div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:${dp}%;background:${DIM_COLORS[d]}"></div></div></div>`;}).join('');
+  const tabBtns=TAB_ORDER.map((rk,i)=>{const r=religionData[rk];return`<button class="tab-btn${i===0?' active':''}" id="tab-btn-${rk}" style="${i===0?`--tc:${r.color};background:${r.color};border-color:${r.color};color:#fff`:''}" onclick="switchTab('${rk}')">${r.icon} ${r.name}</button>`;}).join('');
+  const tabPanels=TAB_ORDER.map((rk,i)=>{const r=religionData[rk];const solCards=r.levels[lk].map(s=>`<div class="solution-card"><div class="sol-icon">${s.icon}</div><div class="sol-text"><h4>${s.title}</h4><p>${s.desc}</p></div></div>`).join('');return`<div class="tab-panel${i===0?' active':''}" id="tab-panel-${rk}"><div class="sol-header"><div class="sol-rel-icon">${r.icon}</div><div><div class="sol-rel-name" style="color:${r.color}">${r.name}</div><div class="sol-rel-desc">${r.tagline}</div></div></div>${solCards}</div>`;}).join('');
+  wrap.innerHTML=`<div class="fade-in"><div class="result-badge" style="background:${LI.bc.bg};color:${LI.bc.color};border:1.5px solid ${LI.bc.border}">${LI.label}</div><div class="result-level-title" style="color:${LI.bc.color}">${LI.title}</div><div class="result-subtitle">${LI.desc}</div><div class="score-bar-section"><div class="score-bar-label"><span>번아웃 지수</span><strong>${pct}%</strong></div><div class="score-bar-track"><div class="score-bar-fill" id="main-bar" style="width:0%;background:${LI.bar}"></div></div><div class="score-note">총점 ${total} / ${MAX_TOTAL}점</div></div><div class="dimension-grid">${dimRows}</div><div class="tabs-section"><div class="tabs-label">나에게 맞는 회복 솔루션</div><div class="tabs-row">${tabBtns}</div>${tabPanels}</div><div class="action-btns"><button class="share-btn" onclick="copyLink()">결과 공유하기 🌿</button><button class="restart-btn" onclick="restart()">다시 테스트하기</button></div></div>`;
+  setTimeout(()=>{const b=document.getElementById('main-bar');if(b)b.style.width=pct+'%';},120);
+}
+function switchTab(rk){TAB_ORDER.forEach(k=>{const btn=document.getElementById('tab-btn-'+k);const panel=document.getElementById('tab-panel-'+k);if(!btn||!panel)return;if(k===rk){btn.classList.add('active');const c=religionData[k].color;btn.style.cssText=`--tc:${c};background:${c};border-color:${c};color:#fff`;panel.classList.add('active');}else{btn.classList.remove('active');btn.style.cssText='';panel.classList.remove('active');}});}
+function restart(){scores={energy:0,emotion:0,body:0,cognition:0};qi=0;history=[];document.getElementById('screen-result').classList.add('hidden');document.getElementById('screen-result').innerHTML='';document.getElementById('screen-hero').classList.remove('hidden');}
+function copyLink(){const url=window.location.href;if(navigator.clipboard)navigator.clipboard.writeText(url).then(showToast);else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();}}
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+</script>
+</body>
+</html>
